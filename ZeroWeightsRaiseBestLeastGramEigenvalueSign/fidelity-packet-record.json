@@ -1,0 +1,161 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "07763971df8fa4745bd3ece998677b2ae8f04afcaa8f9ee099ceb84b2c033f59",
+    "lake-manifest.json": "2c32b5dbc2d7f6389e3ee24fd0dc60e11daed650cfb751a0f2f167b14a9af8bb",
+    "lakefile.toml": "fa539ee7f8ef99d8800d53145e2fea4b6fb623f53bb97fc97377126e7cb1e237",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "61604ee2a3cd4bc1c7dee0822d42c35c94ca549fa45d32419585f538a5421bcd",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ReluCube.Layer.gram",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.Layer.nnz",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.M",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ReluCube.M",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.U",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.critical_point",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ReluCube.critical_point",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.five_attained",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ReluCube.five_attained",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.leastRayleigh",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.optimal_sparsity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ReluCube.optimal_sparsity",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.small_dimensions",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ReluCube.ternary_weights_sharp",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ReluCube.ternary_weights_sharp",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ReluCube.two_bias_layers_and_ratio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "ReluCube.activation_rules": "True",
+      "ReluCube.critical_point": "True",
+      "ReluCube.finite_layer_bound": "∃ (n : ℕ) (W : ℕ) (_ : 3 ≤ n) (A : Set ℝ) (_ : A = {-1, 0, 1} ∨ A = {-1, 1}) (w : Fin W → Fin n → ℝ) (g : Fin W → ℝ → ℝ) (_ : ∀ (j : Fin W) (i : Fin n), w j i ∈ A) (_ : ∀ (j : Fin W), ReluCube.IsAct (g j)), True",
+      "ReluCube.five_attained": "True",
+      "ReluCube.optima_spec": "∃ (n : ℕ) (_ : 3 ≤ n), True",
+      "ReluCube.optimal_sparsity": "True",
+      "ReluCube.small_dimensions": "True",
+      "ReluCube.ternary_weights_sharp": "True",
+      "ReluCube.two_bias_layers_and_ratio": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ReluCube.activation_rules": "cc40f72ae991a29b2c9972675e1c9157c6758d6c7540b5d18a47abc9f5d1c668",
+      "ReluCube.critical_point": "d50ea9195f8833b113b36b7ccc697f2d9eb263f73d10ae298e5add25580c8f1f",
+      "ReluCube.finite_layer_bound": "e454da06e0f956868be012423dde348a93a81c38a42846d9502b1ee7b60b0729",
+      "ReluCube.five_attained": "eefb6e7cc127eedb7426562663429ff863f584447d33ff0226571d8582c1b63d",
+      "ReluCube.optima_spec": "6c24dfd4bbffcefe308c0f41b09b95572264215355cbf8a2b2febedece108fea",
+      "ReluCube.optimal_sparsity": "21bbcd11bb33f475a50d107c588e97931cd99d0043b8a12fc21c3d889498ac50",
+      "ReluCube.small_dimensions": "3b044dd1a6617e0dfab541aebc52fa12a392ee244270090b2ab56ff89302116d",
+      "ReluCube.ternary_weights_sharp": "72e66278c0e77f057f0768b1e48856383455e191e4c1c5b249bb44e73f5b2b6b",
+      "ReluCube.two_bias_layers_and_ratio": "27d6f68fa2c25fd149dc4dd33b61e23ccd56be9f772b9ddd5ed17bf3f7cb1b45"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ZeroWeightsRaiseBestLeastGramEigenvalueSign"
+}

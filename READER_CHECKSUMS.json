@@ -1,0 +1,62 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "1ce6ae61c47e0a4e11d0aa370ab86d0b9457bcbd65e543d1af004e4aa8438a14",
+      "source_lines": 35,
+      "reader_sha256": "74142fd88f166093a9f7075c6e6edffc50fe53f1990c74345bdf566043e92331",
+      "reader_lines": 105,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "3f8abb933b5915488b95229e029220eb7d73bc3fa655b55bf5c60068f9c54f57",
+      "source_lines": 10,
+      "reader_sha256": "c581e287314103c8b33130a718b8d18acad8d8102b509f2b4ea4adfe846b562b",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "44daf034c78e63d6cf9b57235b1d2845975e57bda6be895c57319615647ec87b",
+      "source_lines": 58,
+      "reader_sha256": "5f1042f19f17e0060330939be89f9e1d9c42f7996d71da51cb3e1ddd9e958031",
+      "reader_lines": 60,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "ZeroWeightsRaiseBestLeastGramEigenvalueSign/fidelity-packet-record.json",
+      "source_sha256": "196f15d41ee1a85dd3b4c5db67bc94461c607e59b398d25a244e650b7053ad23",
+      "source_lines": 166,
+      "reader_sha256": "f1a6fa80fdb8c7b9102052625cdfe5dd4b715f12ace5657c064de2ace531edf8",
+      "reader_lines": 161,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ZeroWeightsRaiseBestLeastGramEigenvalueSign/fidelity.json",
+      "source_sha256": "0b43c03d19d834672fb19a2171c9c7fef4f09a8d46961990f348c57674d87f5b",
+      "source_lines": 328,
+      "reader_sha256": "2cc45dc58b7a049165f09b11d577154ebd2db1aba0f29eb3bf6267b13d8009df",
+      "reader_lines": 310,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ZeroWeightsRaiseBestLeastGramEigenvalueSign/receipt.json",
+      "source_sha256": "d39eb213bf6a50982623eb9b6bdc7d4ef124f2bcda914a0aa75ee18589096c69",
+      "source_lines": 3477,
+      "reader_sha256": "1a5c528e16ff974a966d7dda346ddd7ca0ffb182653e93cef257119f31b88b3b",
+      "reader_lines": 3191,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "004cc85de4c2d22ca22fbbb7f477a312bb08d965224ecb4bd4f0b5e4898567d5",
+      "source_lines": 237,
+      "reader_sha256": "8b1177144b990b4f0bfbd4afa84ed348a595e9821b69cbde655f48ce044d59c7",
+      "reader_lines": 237,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

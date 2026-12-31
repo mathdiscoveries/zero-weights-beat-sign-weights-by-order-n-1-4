@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Zero weights beat sign weights by order n^(1/4)"
+  description: "Lean 4 formalization of the expected Gram matrix of a random layer on the sign cube. The layer may sample the activation and weights jointly. Each activation is locally absolutely continuous and its derivative agrees almost everywhere with a function of total variation at most one. Each feature coordinate has finite second moment. Weights lie in {-1,1} (sign) or {-1,0,1} (ternary). The library proves the exact attained maxima of the least eigenvalue per neuron in dimensions three to five. Both alphabets give 1/2 in dimension three and 1/4 in dimension four. In dimension five ternary weights give 9/58 and sign weights 1/8. It also proves the sharp limits for both alphabets, numerical enclosures for the profile maximum and the ternary constant, a sequence of ternary ReLU layers with biases 0 and 1 that attains the ternary limit, and the support law for asymptotically optimal ternary layers. https://mathdiscoveries.org/results/zero-weights-beat-sign-weights-by-order-n-1-4"
+  authors: ["Tyler B. Hughes"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Tyler B. Hughes"]
+
+classification:
+  arxiv: ["cs.LG", "math.PR"]
+  msc2020: ["68T07", "42C10"]
+
+sources:
+  - title: "Zero weights beat sign weights by order n^(1/4)"
+    authors: ["Tyler B. Hughes"]
+    id: "https://doi.org/10.5281/zenodo.25819161"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25819161"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper gives the optimization problems, asymptotic statements and exact optima in dimensions three to five. Companion page: https://mathdiscoveries.org/results/zero-weights-beat-sign-weights-by-order-n-1-4."
+  - title: "$E$-optimal designs for second-order response surface models"
+    authors:
+      - "Holger Dette"
+      - "Yuri Grigoriev"
+    id: "arXiv:1403.3805"
+    type: paper
+    location: "https://arxiv.org/abs/1403.3805"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "E-optimality in response surface design. Journal DOI 10.1214/14-AOS1241. Preprint DOI 10.48550/arXiv.1403.3805."
+  - title: "Sums of squares of Krawtchouk polynomials, Catalan numbers, and some algebras over the Boolean lattice"
+    authors:
+      - "Philip Feinsilver"
+    id: "arXiv:1603.07023"
+    type: paper
+    location: "https://arxiv.org/abs/1603.07023"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "ReluCube.counts_norm proves the column sum of squares in equation (7) by a recurrence, after multiplication by the binomial denominator. Replacing 1−X by X−1 changes only a column sign. Preprint DOI 10.48550/arXiv.1603.07023."
+  - title: "A Fine-Grained Spectral Perspective on Neural Networks"
+    authors:
+      - "Greg Yang"
+      - "Hadi Salman"
+    id: "arXiv:1907.10599"
+    type: paper
+    location: "https://arxiv.org/abs/1907.10599"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The companion proof uses Walsh diagonalization by degree as in Theorem 3.2. ReluCube.Layer.degree_iff assumes orthogonality for the Gram form and equal diagonal values within each degree. ReluCube.empirical_diagonal proves a least eigenvalue lower bound for uniform samples of admissible neurons indexed by a nonempty finite label set and sign vectors when the raw Walsh coefficients factor into sign characters and label-dependent amplitudes whose mean squares at each mask are at least 2^n times the proposed bound. Preprint DOI 10.48550/arXiv.1907.10599."
+  - title: "Learning Parities with Neural Networks"
+    authors:
+      - "Amit Daniely"
+      - "Eran Malach"
+    id: "arXiv:2002.07400"
+    type: paper
+    location: "https://arxiv.org/abs/2002.07400"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Parity learning with neural networks. Preprint DOI 10.48550/arXiv.2002.07400."
+  - title: "Tight Bounds on the Smallest Eigenvalue of the Neural Tangent Kernel for Deep ReLU Networks"
+    authors:
+      - "Quynh Nguyen"
+      - "Marco Mondelli"
+      - "Guido Montufar"
+    id: "arXiv:2012.11654"
+    type: paper
+    location: "https://arxiv.org/abs/2012.11654"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Smallest eigenvalues for deep ReLU tangent kernels. Preprint DOI 10.48550/arXiv.2012.11654."
+  - title: "Why Quantization Improves Generalization: NTK of Binary Weight Neural Networks"
+    authors:
+      - "Kaiqi Zhang"
+      - "Ming Yin"
+      - "Yu-Xiang Wang"
+    id: "arXiv:2206.05916"
+    type: paper
+    location: "https://arxiv.org/abs/2206.05916"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Binary weights and tangent kernels. Preprint DOI 10.48550/arXiv.2206.05916."
+  - title: "Hidden Progress in Deep Learning: SGD Learns Parities Near the Computational Limit"
+    authors:
+      - "Boaz Barak"
+      - "Benjamin L. Edelman"
+      - "Surbhi Goel"
+      - "Sham Kakade"
+      - "Eran Malach"
+      - "Cyril Zhang"
+    id: "arXiv:2207.08799"
+    type: paper
+    location: "https://arxiv.org/abs/2207.08799"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Parity learning by stochastic gradient descent. Preprint DOI 10.48550/arXiv.2207.08799."
+  - title: "Neural Networks with Sparse Activation Induced by Large Bias: Tighter Analysis with Bias-Generalized NTK"
+    authors:
+      - "Hongru Yang"
+      - "Ziyu Jiang"
+      - "Ruizhe Zhang"
+      - "Yingbin Liang"
+      - "Zhangyang Wang"
+    id: "arXiv:2301.00327"
+    type: paper
+    location: "https://arxiv.org/abs/2301.00327"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Sparse activation induced by large bias. Preprint DOI 10.48550/arXiv.2301.00327."
+  - title: "\"Lossless\" Compression of Deep Neural Networks: A High-dimensional Neural Tangent Kernel Approach"
+    authors:
+      - "Lingyu Gu"
+      - "Yongqi Du"
+      - "Yuan Zhang"
+      - "Di Xie"
+      - "Shiliang Pu"
+      - "Robert C. Qiu"
+      - "Zhenyu Liao"
+    id: "arXiv:2403.00258"
+    type: paper
+    location: "https://arxiv.org/abs/2403.00258"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Compression and high-dimensional neural tangent kernels. Preprint DOI 10.48550/arXiv.2403.00258."
+  - title: "Learning High-Degree Parities: The Crucial Role of the Initialization"
+    authors:
+      - "Emmanuel Abbe"
+      - "Elisabetta Cornacchia"
+      - "Jan Hązła"
+      - "Donald Kougang-Yombi"
+    id: "arXiv:2412.04910"
+    type: paper
+    location: "https://arxiv.org/abs/2412.04910"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Initialization in high-degree parity learning. Preprint DOI 10.48550/arXiv.2412.04910."
+  - title: "Hardness of Learning Fixed Parities with Neural Networks"
+    authors:
+      - "Itamar Shoshani"
+      - "Ohad Shamir"
+    id: "arXiv:2501.00817"
+    type: paper
+    location: "https://arxiv.org/abs/2501.00817"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Hardness of fixed parity learning. Preprint DOI 10.48550/arXiv.2501.00817."
+  - title: "Gradient flow for finding E-optimal designs"
+    authors:
+      - "Jieling Shi"
+      - "Kim-Chuan Toh"
+      - "Xin T. Tong"
+      - "Weng Kee Wong"
+    id: "arXiv:2601.14147"
+    type: paper
+    location: "https://arxiv.org/abs/2601.14147"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "E-optimality via gradient flow. Preprint DOI 10.48550/arXiv.2601.14147."
+  - title: "Tight Worst-Case Bounds for the Smallest Eigenvalue of ReLU NTK Gram Matrices"
+    authors:
+      - "Zhao Song"
+    id: "arXiv:2608.03368"
+    type: paper
+    location: "https://arxiv.org/abs/2608.03368"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Worst-case bounds for ReLU tangent kernel Gram matrices. Preprint DOI 10.48550/arXiv.2608.03368."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "ZeroWeightsRaiseBestLeastGramEigenvalueSign"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "ZeroWeightsRaiseBestLeastGramEigenvalueSign/Verify.lean"
+  sanity_file: "ZeroWeightsRaiseBestLeastGramEigenvalueSign/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 9
+  exact_claims: 9
+  total_claims: 9
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "The library proves the sharp sign and ternary limits, the limit of the scaled ratio of the two suprema, numerical enclosures, a two-bias construction, the support law for asymptotically optimal ternary layers and the exact attained optima for both alphabets in dimensions three to five. For n at least three it proves that both suprema are least upper bounds and bounds the least eigenvalue of a finite layer. It also proves the activation rules."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems with Lean 4 and Mathlib"
+      tool_setup: "Lake builds the library. Verify.lean queries the axioms of each declaration explicitly listed there."
+      prompting_notes: "Translate the mathematical statements and construct proofs."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "A layer consists of random variables on a probability space. The minimum eigenvalue uses the infimum on the unit sphere. The proof uses finite convolution in place of the limiting inversion argument."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "ReluCube"
+  theorems:
+    - name: "ternary_weights_sharp"
+      informal: "For the admissible layers, the ternary supremum scaled by n^(3/4) tends to C* = 1/(2M(t*)) at the unique maximizer t* of M, and C* is between 0.2762 and 0.2763. The sign supremum scaled by n tends to 2/π. Under the same ternary limit for individual layers, the strict tails of the support count centered at n/2 and divided by √n converge to M(t)/M(t*) for t ≥ t*."
+    - name: "critical_point"
+      informal: "The differentiable profile has one critical point, a strict global maximum t*. Its location is between -0.382476 and -0.382475 and its height M(t*) between 1.809917 and 1.809918. The constant C* = 1/(2M(t*)) is between 0.276255 and 0.276256, and π C*/2 is between 0.43394 and 0.43395."
+    - name: "two_bias_layers_and_ratio"
+      informal: "A ternary ReLU sequence using biases in {0,1} attains the limit C* for the least eigenvalue scaled by n^(3/4). The ratio of the ternary to the sign supremum divided by n^(1/4) tends to π C*/2."
+    - name: "optimal_sparsity"
+      informal: "For ternary sequences with least eigenvalue scaled by n^(3/4) tending to C*, the support size centered at n/2 and divided by √n converges in distribution to a law on (t*,∞) with strict tail M(t)/M(t*) for t ≥ t* and the nonzero fraction converges in probability to one half."
+    - name: "small_dimensions"
+      informal: "For the admissible layers the ternary and sign suprema are attained in dimensions three to five. They agree at 1/2 and 1/4 in dimensions three and four, and equal 9/58 and 1/8 respectively in dimension five."
+    - name: "five_attained"
+      informal: "A five-dimensional ternary ReLU layer attains the ternary optimum 9/58 with support size and bias pairs (4,2), (4,0), (5,1) of masses 20/29, 5/29, 4/29 and uniform weights within each class."
+    - name: "optima_spec"
+      informal: "For n at least three both suprema are least upper bounds. Almost sure signs within ternary layers give the same supremum as pointwise signs."
+    - name: "finite_layer_bound"
+      informal: "For n at least three and either alphabet, the least Rayleigh value of a sum of W admissible feature outer products is at most W times the corresponding optimum."
+    - name: "activation_rules"
+      informal: "All translated ReLUs are admissible and the activation class is closed under addition of affine functions."

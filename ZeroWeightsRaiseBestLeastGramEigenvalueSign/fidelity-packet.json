@@ -1,0 +1,398 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "ReluCube.IsAct.eq_1",
+          "statement": "∀ (g : ℝ → ℝ), ReluCube.IsAct g = ((∀ (a b : ℝ), AbsolutelyContinuousOnInterval g a b) ∧ ∃ (h : ℝ → ℝ), eVariationOn h Set.univ ≤ 1 ∧ ∀ᵐ (t : ℝ), HasDerivAt g (h t) t)"
+        }
+      ],
+      "kind": "def",
+      "name": "ReluCube.IsAct",
+      "type": "(ℝ → ℝ) → Prop",
+      "value": "fun (g : ℝ → ℝ) =>\n  (∀ (a b : ℝ), AbsolutelyContinuousOnInterval g a b) ∧\n    ∃ (h : ℝ → ℝ), eVariationOn h Set.univ ≤ 1 ∧ ∀ᵐ (t : ℝ), HasDerivAt g (h t) t"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "Ω",
+              "type": "Type"
+            },
+            {
+              "binder": "inst_implicit",
+              "name": "mΩ",
+              "type": "MeasurableSpace Ω"
+            },
+            {
+              "binder": "explicit",
+              "name": "P",
+              "type": "MeasureTheory.Measure Ω"
+            },
+            {
+              "binder": "inst_implicit",
+              "name": "prob",
+              "type": "MeasureTheory.IsProbabilityMeasure P"
+            },
+            {
+              "binder": "explicit",
+              "name": "w",
+              "type": "Ω → Fin n → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "g",
+              "type": "Ω → ℝ → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "w_meas",
+              "type": "Measurable w"
+            },
+            {
+              "binder": "explicit",
+              "name": "w_mem",
+              "type": "∀ (ω : Ω) (i : Fin n), w ω i ∈ L"
+            },
+            {
+              "binder": "explicit",
+              "name": "g_meas",
+              "type": "∀ (s : ℝ), Measurable fun (ω : Ω) => g ω s"
+            },
+            {
+              "binder": "explicit",
+              "name": "g_act",
+              "type": "∀ (ω : Ω), ReluCube.IsAct (g ω)"
+            },
+            {
+              "binder": "explicit",
+              "name": "sq_int",
+              "type": "∀ (x : Fin n → Bool), MeasureTheory.MemLp (fun (ω : Ω) => g ω (∑ i : Fin n, w ω i * ReluCube.sgn (x i))) 2 P"
+            }
+          ],
+          "name": "ReluCube.Layer.mk",
+          "type": "{n : ℕ} →\n  {L : Set ℝ} →\n    (Ω : Type) →\n      [mΩ : MeasurableSpace Ω] →\n        (P : MeasureTheory.Measure Ω) →\n          [prob : MeasureTheory.IsProbabilityMeasure P] →\n            (w : Ω → Fin n → ℝ) →\n              (g : Ω → ℝ → ℝ) →\n                Measurable w →\n                  (∀ (ω : Ω) (i : Fin n), w ω i ∈ L) →\n                    (∀ (s : ℝ), Measurable fun (ω : Ω) => g ω s) →\n                      (∀ (ω : Ω), ReluCube.IsAct (g ω)) →\n                        (∀ (x : Fin n → Bool),\n                            MeasureTheory.MemLp (fun (ω : Ω) => g ω (∑ i : Fin n, w ω i * ReluCube.sgn (x i))) 2 P) →\n                          ReluCube.Layer n L"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "Ω",
+          "projection": "ReluCube.Layer.Ω",
+          "type": "Type"
+        },
+        {
+          "binder": "inst_implicit",
+          "name": "mΩ",
+          "projection": "ReluCube.Layer.mΩ",
+          "type": "MeasurableSpace Ω"
+        },
+        {
+          "binder": "explicit",
+          "name": "P",
+          "projection": "ReluCube.Layer.P",
+          "type": "MeasureTheory.Measure Ω"
+        },
+        {
+          "binder": "inst_implicit",
+          "name": "prob",
+          "projection": "ReluCube.Layer.prob",
+          "type": "MeasureTheory.IsProbabilityMeasure P"
+        },
+        {
+          "binder": "explicit",
+          "name": "w",
+          "projection": "ReluCube.Layer.w",
+          "type": "Ω → Fin n → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "g",
+          "projection": "ReluCube.Layer.g",
+          "type": "Ω → ℝ → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "w_meas",
+          "projection": "ReluCube.Layer.w_meas",
+          "type": "Measurable w"
+        },
+        {
+          "binder": "explicit",
+          "name": "w_mem",
+          "projection": "ReluCube.Layer.w_mem",
+          "type": "∀ (ω : Ω) (i : Fin n), w ω i ∈ L"
+        },
+        {
+          "binder": "explicit",
+          "name": "g_meas",
+          "projection": "ReluCube.Layer.g_meas",
+          "type": "∀ (s : ℝ), Measurable fun (ω : Ω) => g ω s"
+        },
+        {
+          "binder": "explicit",
+          "name": "g_act",
+          "projection": "ReluCube.Layer.g_act",
+          "type": "∀ (ω : Ω), ReluCube.IsAct (g ω)"
+        },
+        {
+          "binder": "explicit",
+          "name": "sq_int",
+          "projection": "ReluCube.Layer.sq_int",
+          "type": "∀ (x : Fin n → Bool), MeasureTheory.MemLp (fun (ω : Ω) => g ω (∑ i : Fin n, w ω i * ReluCube.sgn (x i))) 2 P"
+        }
+      ],
+      "kind": "structure",
+      "name": "ReluCube.Layer",
+      "type": "ℕ → Set ℝ → Type 1"
+    },
+    {
+      "kind": "def",
+      "name": "ReluCube.Layer.feat",
+      "type": "{n : ℕ} → {L : Set ℝ} → (ν : ReluCube.Layer n L) → (Fin n → Bool) → ν.Ω → ℝ",
+      "value": "fun {n : ℕ} {L : Set ℝ} (ν : ReluCube.Layer n L) (x : Fin n → Bool) (ω : ν.Ω) =>\n  ν.g ω (∑ i : Fin n, ν.w ω i * ReluCube.sgn (x i))"
+    },
+    {
+      "kind": "def",
+      "name": "ReluCube.Layer.gram",
+      "type": "{n : ℕ} → {L : Set ℝ} → ReluCube.Layer n L → Matrix (Fin n → Bool) (Fin n → Bool) ℝ",
+      "value": "fun {n : ℕ} {L : Set ℝ} (ν : ReluCube.Layer n L) (x y : Fin n → Bool) => ∫ (ω : ν.Ω), ν.feat x ω * ν.feat y ω ∂ν.P"
+    },
+    {
+      "kind": "def",
+      "name": "ReluCube.Layer.lamMin",
+      "type": "{n : ℕ} → {L : Set ℝ} → ReluCube.Layer n L → ℝ",
+      "value": "fun {n : ℕ} {L : Set ℝ} (ν : ReluCube.Layer n L) => ReluCube.leastRayleigh ν.gram"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ReluCube.Layer.nnz",
+      "type": "{n : ℕ} → {L : Set ℝ} → (ν : ReluCube.Layer n L) → ν.Ω → ℝ",
+      "value": "fun {n : ℕ} {L : Set ℝ} (ν : ReluCube.Layer n L) (ω : ν.Ω) => ↑{i : Fin n | ν.w ω i ≠ 0}.ncard",
+      "value_typed": "fun {n : ℕ} {L : Set ℝ} (ν : ReluCube.Layer n L) (ω : ν.Ω) => (↑{i : Fin n | ν.w ω i ≠ 0}.ncard : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReluCube.M.eq_1",
+          "statement": "∀ (t : ℝ), ReluCube.M t = ∫ (s : ℝ) in Set.Ioi 0, s ^ (-(1 / 2)) * Real.exp (-2 * (t + s) ^ 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "ReluCube.M",
+      "type": "ℝ → ℝ",
+      "value": "fun (t : ℝ) => ∫ (s : ℝ) in Set.Ioi 0, s ^ (-(1 / 2)) * Real.exp (-2 * (t + s) ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ReluCube.U",
+      "type": "ℕ → Set ℝ → ℝ",
+      "value": "fun (n : ℕ) (L : Set ℝ) => ⨆ (ν : ReluCube.Layer n L), ν.lamMin"
+    },
+    {
+      "kind": "def",
+      "name": "ReluCube.leastRayleigh",
+      "type": "{n : ℕ} → Matrix (Fin n → Bool) (Fin n → Bool) ℝ → ℝ",
+      "value": "fun {n : ℕ} (K : Matrix (Fin n → Bool) (Fin n → Bool) ℝ) =>\n  ⨅ (v : { v : (Fin n → Bool) → ℝ // v ⬝ᵥ v = 1 }), ↑v ⬝ᵥ K.mulVec ↑v",
+      "value_typed": "fun {n : ℕ} (K : Matrix (Fin n → Bool) (Fin n → Bool) ℝ) =>\n  ⨅ (v : { v : (Fin n → Bool) → ℝ // v ⬝ᵥ v = 1 }), (↑v : (Fin n → Bool) → ℝ) ⬝ᵥ K.mulVec (↑v : (Fin n → Bool) → ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "ReluCube.sgn",
+      "type": "Bool → ℝ",
+      "value": "fun (b : Bool) => if b = true then 1 else -1"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ReluCube.Layer.gram",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.Layer.nnz",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.M",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReluCube.M",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.U",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.critical_point",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReluCube.critical_point",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.five_attained",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReluCube.five_attained",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.leastRayleigh",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.optimal_sparsity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReluCube.optimal_sparsity",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.small_dimensions",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReluCube.ternary_weights_sharp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReluCube.ternary_weights_sharp",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReluCube.two_bias_layers_and_ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ReluCube.activation_rules",
+      "statement": "(∀ (b : ℝ), ReluCube.IsAct fun (s : ℝ) => max 0 (s - b)) ∧ ∀ (g : ℝ → ℝ), ReluCube.IsAct g → ∀ (a c : ℝ), ReluCube.IsAct fun (s : ℝ) => a + c * s + g s",
+      "statement_sha256": "cc40f72ae991a29b2c9972675e1c9157c6758d6c7540b5d18a47abc9f5d1c668"
+    },
+    {
+      "name": "ReluCube.critical_point",
+      "statement": "Differentiable ℝ ReluCube.M ∧ ∃ (t₀ : ℝ), (∀ (t : ℝ), deriv ReluCube.M t = 0 ↔ t = t₀) ∧ (∀ (t : ℝ), t ≠ t₀ → ReluCube.M t < ReluCube.M t₀) ∧ -0.382476 < t₀ ∧ t₀ < -0.382475 ∧ 1.809917 < ReluCube.M t₀ ∧ ReluCube.M t₀ < 1.809918 ∧ 0.276255 < 1 / (2 * ReluCube.M t₀) ∧ 1 / (2 * ReluCube.M t₀) < 0.276256 ∧ 0.43394 < Real.pi * (1 / (2 * ReluCube.M t₀)) / 2 ∧ Real.pi * (1 / (2 * ReluCube.M t₀)) / 2 < 0.43395",
+      "statement_sha256": "d50ea9195f8833b113b36b7ccc697f2d9eb263f73d10ae298e5add25580c8f1f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ReluCube.finite_layer_bound",
+      "statement": "∀ (n W : ℕ), 3 ≤ n → ∀ (A : Set ℝ), A = {-1, 0, 1} ∨ A = {-1, 1} → ∀ (w : Fin W → Fin n → ℝ) (g : Fin W → ℝ → ℝ), (∀ (j : Fin W) (i : Fin n), w j i ∈ A) → (∀ (j : Fin W), ReluCube.IsAct (g j)) → (ReluCube.leastRayleigh fun (x y : Fin n → Bool) => ∑ j : Fin W, g j (∑ i : Fin n, w j i * ReluCube.sgn (x i)) * g j (∑ i : Fin n, w j i * ReluCube.sgn (y i))) ≤ ↑W * ReluCube.U n A",
+      "statement_sha256": "e454da06e0f956868be012423dde348a93a81c38a42846d9502b1ee7b60b0729",
+      "statement_typed": "∀ (n W : ℕ), 3 ≤ n → ∀ (A : Set ℝ), A = {-1, 0, 1} ∨ A = {-1, 1} → ∀ (w : Fin W → Fin n → ℝ) (g : Fin W → ℝ → ℝ), (∀ (j : Fin W) (i : Fin n), w j i ∈ A) → (∀ (j : Fin W), ReluCube.IsAct (g j)) → (ReluCube.leastRayleigh fun (x y : Fin n → Bool) => ∑ j : Fin W, g j (∑ i : Fin n, w j i * ReluCube.sgn (x i)) * g j (∑ i : Fin n, w j i * ReluCube.sgn (y i))) ≤ (↑W : ℝ) * ReluCube.U n A"
+    },
+    {
+      "name": "ReluCube.five_attained",
+      "statement": "∃ (ν : ReluCube.Layer 5 {-1, 0, 1}) (b : ν.Ω → ℝ), Measurable b ∧ (∀ (ω : ν.Ω) (s : ℝ), ν.g ω s = max 0 (s - b ω)) ∧ ν.P.real {ω : ν.Ω | ν.nnz ω = 4 ∧ b ω = 2} = 20 / 29 ∧ ν.P.real {ω : ν.Ω | ν.nnz ω = 4 ∧ b ω = 0} = 5 / 29 ∧ ν.P.real {ω : ν.Ω | ν.nnz ω = 5 ∧ b ω = 1} = 4 / 29 ∧ (∀ (a : ℝ) (u v : Fin 5 → ℝ), (∀ (i : Fin 5), u i ∈ {-1, 0, 1}) → (∀ (i : Fin 5), v i ∈ {-1, 0, 1}) → {i : Fin 5 | u i ≠ 0}.ncard = {i : Fin 5 | v i ≠ 0}.ncard → ν.P.real {ω : ν.Ω | ν.w ω = u ∧ b ω = a} = ν.P.real {ω : ν.Ω | ν.w ω = v ∧ b ω = a}) ∧ ν.lamMin = ReluCube.U 5 {-1, 0, 1} ∧ ν.lamMin = 9 / 58",
+      "statement_sha256": "eefb6e7cc127eedb7426562663429ff863f584447d33ff0226571d8582c1b63d"
+    },
+    {
+      "name": "ReluCube.optima_spec",
+      "statement": "∀ (n : ℕ), 3 ≤ n → IsLUB (Set.range fun (ν : ReluCube.Layer n {-1, 0, 1}) => ν.lamMin) (ReluCube.U n {-1, 0, 1}) ∧ IsLUB (Set.range fun (ν : ReluCube.Layer n {-1, 1}) => ν.lamMin) (ReluCube.U n {-1, 1}) ∧ IsLUB {r : ℝ | ∃ (ν : ReluCube.Layer n {-1, 0, 1}), (∀ᵐ (ω : ν.Ω) ∂ν.P, ∀ (i : Fin n), ν.w ω i ∈ {-1, 1}) ∧ ν.lamMin = r} (ReluCube.U n {-1, 1})",
+      "statement_sha256": "6c24dfd4bbffcefe308c0f41b09b95572264215355cbf8a2b2febedece108fea"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ReluCube.optimal_sparsity",
+      "statement": "∃ (t₀ : ℝ), (∀ (t : ℝ), t ≠ t₀ → ReluCube.M t < ReluCube.M t₀) ∧ ∃ (Q : MeasureTheory.ProbabilityMeasure ℝ), ↑Q (Set.Ioi t₀) = 1 ∧ (∀ (t : ℝ), t₀ ≤ t → (↑Q).real (Set.Ioi t) = ReluCube.M t / ReluCube.M t₀) ∧ ∀ (ν : (n : ℕ) → ReluCube.Layer n {-1, 0, 1}), Filter.Tendsto (fun (n : ℕ) => ↑n ^ (3 / 4) * (ν n).lamMin) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀))) → MeasureTheory.TendstoInDistribution (fun (n : ℕ) (ω : (ν n).Ω) => ((ν n).nnz ω - ↑n / 2) / √↑n) Filter.atTop id (fun (n : ℕ) => (ν n).P) ↑Q ∧ ∀ (ε : ℝ), 0 < ε → Filter.Tendsto (fun (n : ℕ) => (ν n).P.real {ω : (ν n).Ω | ε < |(ν n).nnz ω / ↑n - 1 / 2|}) Filter.atTop (nhds 0)",
+      "statement_sha256": "21bbcd11bb33f475a50d107c588e97931cd99d0043b8a12fc21c3d889498ac50",
+      "statement_typed": "∃ (t₀ : ℝ), (∀ (t : ℝ), t ≠ t₀ → ReluCube.M t < ReluCube.M t₀) ∧ ∃ (Q : MeasureTheory.ProbabilityMeasure ℝ), ((↑Q : MeasureTheory.Measure ℝ) : Set ℝ → ENNReal) (Set.Ioi t₀) = 1 ∧ (∀ (t : ℝ), t₀ ≤ t → (↑Q : MeasureTheory.Measure ℝ).real (Set.Ioi t) = ReluCube.M t / ReluCube.M t₀) ∧ ∀ (ν : (n : ℕ) → ReluCube.Layer n {-1, 0, 1}), Filter.Tendsto (fun (n : ℕ) => (↑n : ℝ) ^ (3 / 4) * (ν n).lamMin) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀))) → MeasureTheory.TendstoInDistribution (fun (n : ℕ) (ω : (ν n).Ω) => ((ν n).nnz ω - (↑n : ℝ) / 2) / √(↑n : ℝ)) Filter.atTop id (fun (n : ℕ) => (ν n).P) (↑Q : MeasureTheory.Measure ℝ) ∧ ∀ (ε : ℝ), 0 < ε → Filter.Tendsto (fun (n : ℕ) => (ν n).P.real {ω : (ν n).Ω | ε < |(ν n).nnz ω / (↑n : ℝ) - 1 / 2|}) Filter.atTop (nhds 0)"
+    },
+    {
+      "name": "ReluCube.small_dimensions",
+      "statement": "ReluCube.U 3 {-1, 0, 1} = 1 / 2 ∧ ReluCube.U 3 {-1, 1} = 1 / 2 ∧ ReluCube.U 4 {-1, 0, 1} = 1 / 4 ∧ ReluCube.U 4 {-1, 1} = 1 / 4 ∧ ReluCube.U 5 {-1, 0, 1} = 9 / 58 ∧ ReluCube.U 5 {-1, 1} = 1 / 8 ∧ ReluCube.U 5 {-1, 1} < ReluCube.U 5 {-1, 0, 1} ∧ ∀ (n : ℕ), 3 ≤ n → n ≤ 5 → (∃ (ν : ReluCube.Layer n {-1, 0, 1}), ν.lamMin = ReluCube.U n {-1, 0, 1}) ∧ ∃ (ν : ReluCube.Layer n {-1, 1}), ν.lamMin = ReluCube.U n {-1, 1}",
+      "statement_sha256": "3b044dd1a6617e0dfab541aebc52fa12a392ee244270090b2ab56ff89302116d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ReluCube.ternary_weights_sharp",
+      "statement": "∃ (t₀ : ℝ), (∀ (t : ℝ), t ≠ t₀ → ReluCube.M t < ReluCube.M t₀) ∧ 0.2762 < 1 / (2 * ReluCube.M t₀) ∧ 1 / (2 * ReluCube.M t₀) < 0.2763 ∧ Filter.Tendsto (fun (n : ℕ) => ↑n ^ (3 / 4) * ReluCube.U n {-1, 0, 1}) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀))) ∧ Filter.Tendsto (fun (n : ℕ) => ↑n * ReluCube.U n {-1, 1}) Filter.atTop (nhds (2 / Real.pi)) ∧ ∀ (ν : (n : ℕ) → ReluCube.Layer n {-1, 0, 1}), Filter.Tendsto (fun (n : ℕ) => ↑n ^ (3 / 4) * (ν n).lamMin) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀))) → ∀ (t : ℝ), t₀ ≤ t → Filter.Tendsto (fun (n : ℕ) => (ν n).P.real {ω : (ν n).Ω | t < ((ν n).nnz ω - ↑n / 2) / √↑n}) Filter.atTop (nhds (ReluCube.M t / ReluCube.M t₀))",
+      "statement_sha256": "72e66278c0e77f057f0768b1e48856383455e191e4c1c5b249bb44e73f5b2b6b",
+      "statement_typed": "∃ (t₀ : ℝ), (∀ (t : ℝ), t ≠ t₀ → ReluCube.M t < ReluCube.M t₀) ∧ 0.2762 < 1 / (2 * ReluCube.M t₀) ∧ 1 / (2 * ReluCube.M t₀) < 0.2763 ∧ Filter.Tendsto (fun (n : ℕ) => (↑n : ℝ) ^ (3 / 4) * ReluCube.U n {-1, 0, 1}) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀))) ∧ Filter.Tendsto (fun (n : ℕ) => (↑n : ℝ) * ReluCube.U n {-1, 1}) Filter.atTop (nhds (2 / Real.pi)) ∧ ∀ (ν : (n : ℕ) → ReluCube.Layer n {-1, 0, 1}), Filter.Tendsto (fun (n : ℕ) => (↑n : ℝ) ^ (3 / 4) * (ν n).lamMin) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀))) → ∀ (t : ℝ), t₀ ≤ t → Filter.Tendsto (fun (n : ℕ) => (ν n).P.real {ω : (ν n).Ω | t < ((ν n).nnz ω - (↑n : ℝ) / 2) / √(↑n : ℝ)}) Filter.atTop (nhds (ReluCube.M t / ReluCube.M t₀))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ReluCube.two_bias_layers_and_ratio",
+      "statement": "∃ (t₀ : ℝ), (∀ (t : ℝ), t ≠ t₀ → ReluCube.M t < ReluCube.M t₀) ∧ (∃ (ν : (n : ℕ) → ReluCube.Layer n {-1, 0, 1}), (∀ (n : ℕ), ∃ (b : (ν n).Ω → ℝ), Measurable b ∧ ∀ (ω : (ν n).Ω), b ω ∈ {0, 1} ∧ ∀ (s : ℝ), (ν n).g ω s = max 0 (s - b ω)) ∧ Filter.Tendsto (fun (n : ℕ) => ↑n ^ (3 / 4) * (ν n).lamMin) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀)))) ∧ Filter.Tendsto (fun (n : ℕ) => ReluCube.U n {-1, 0, 1} / ReluCube.U n {-1, 1} / ↑n ^ (1 / 4)) Filter.atTop (nhds (Real.pi * (1 / (2 * ReluCube.M t₀)) / 2))",
+      "statement_sha256": "27d6f68fa2c25fd149dc4dd33b61e23ccd56be9f772b9ddd5ed17bf3f7cb1b45",
+      "statement_typed": "∃ (t₀ : ℝ), (∀ (t : ℝ), t ≠ t₀ → ReluCube.M t < ReluCube.M t₀) ∧ (∃ (ν : (n : ℕ) → ReluCube.Layer n {-1, 0, 1}), (∀ (n : ℕ), ∃ (b : (ν n).Ω → ℝ), Measurable b ∧ ∀ (ω : (ν n).Ω), b ω ∈ {0, 1} ∧ ∀ (s : ℝ), (ν n).g ω s = max 0 (s - b ω)) ∧ Filter.Tendsto (fun (n : ℕ) => (↑n : ℝ) ^ (3 / 4) * (ν n).lamMin) Filter.atTop (nhds (1 / (2 * ReluCube.M t₀)))) ∧ Filter.Tendsto (fun (n : ℕ) => ReluCube.U n {-1, 0, 1} / ReluCube.U n {-1, 1} / (↑n : ℝ) ^ (1 / 4)) Filter.atTop (nhds (Real.pi * (1 / (2 * ReluCube.M t₀)) / 2))"
+    }
+  ]
+}

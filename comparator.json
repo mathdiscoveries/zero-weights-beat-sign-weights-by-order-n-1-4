@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReluCube.ternary_weights_sharp",
+    "ReluCube.critical_point",
+    "ReluCube.two_bias_layers_and_ratio",
+    "ReluCube.optimal_sparsity",
+    "ReluCube.small_dimensions",
+    "ReluCube.five_attained",
+    "ReluCube.optima_spec",
+    "ReluCube.finite_layer_bound",
+    "ReluCube.activation_rules"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

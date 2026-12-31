@@ -1,0 +1,310 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "86efdd8679f056761ecc80c92e9d8cfe993523c47958ba42ac2b64eae9956ef0",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 309,
+    "compared_theorems": 9,
+    "supporting": 300,
+    "note": "ZeroWeightsRaiseBestLeastGramEigenvalueSign/Verify.lean runs #print axioms on 309 declarations: the 9 library theorems that prove the statements compared in Challenge.lean and 300 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "With weights ±1 the best value is about 2/(πn). We prove that also allowing weight 0 raises it to about 0.2763·n^(-3/4), a sharp constant, and that asymptotically optimal networks have about half their weights zero.\n\n> T_n = (C* + o(1)) n^(-3/4).\n\n> S_n = (2/pi + o(1)) n^(-1).",
+      "lean_theorem": "ReluCube.ternary_weights_sharp",
+      "lean_statement_sha256": "72e66278c0e77f057f0768b1e48856383455e191e4c1c5b249bb44e73f5b2b6b",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ReluCube.ternary_weights_sharp pins the unique strict global maximizer t₀ of ReluCube.M, proves 0.2762 < 1 / (2 * M t₀) < 0.2763 (with ReluCube.critical_point refining the enclosure to (0.276255, 0.276256), which rounds to 0.2763), proves the exact scaled limits n^(3/4) * U n {-1, 0, 1} → 1 / (2 * M t₀) and n * U n {-1, 1} → 2 / π, and proves that for every asymptotically optimal sequence of ternary layers ν, the survival tail probabilities P(((ν n).nnz - n / 2) / √n > t) converge to M t / M t₀ for every t ≥ t₀ (whose half-support consequence |w|_0 / n → 1/2 in probability is stated explicitly in ReluCube.optimal_sparsity). The inner universal quantifier over asymptotically optimal sequences is non-vacuously witnessed by ReluCube.two_bias_layers_and_ratio."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "M has exactly one critical point t* on R, and it is the strict global maximum of M. Put C* = 1/(2 M(t*)). (Numerically t* = -0.382475..., M(t*) = 1.809917..., C* = 0.276255....)",
+      "lean_theorem": "ReluCube.critical_point",
+      "lean_statement_sha256": "d50ea9195f8833b113b36b7ccc697f2d9eb263f73d10ae298e5add25580c8f1f",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ReluCube.critical_point proves Differentiable ℝ M (guaranteeing deriv M t is the true derivative everywhere), existence of t₀ such that deriv M t = 0 ↔ t = t₀ and M t < M t₀ for all t ≠ t₀, and kernel-certified strict enclosures -0.382476 < t₀ < -0.382475, 1.809917 < M t₀ < 1.809918, 0.276255 < 1 / (2 * M t₀) < 0.276256, and 0.43394 < π * (1 / (2 * M t₀)) / 2 < 0.43395 matching every displayed digit prefix."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "The lower bound is achieved by ReLU layers that use only the biases b = 0 and b = 1.\n\n> Consequently T_n / S_n = (pi C*/2 + o(1)) n^(1/4), where pi C*/2 = 0.43394....",
+      "lean_theorem": "ReluCube.two_bias_layers_and_ratio",
+      "lean_statement_sha256": "27d6f68fa2c25fd149dc4dd33b61e23ccd56be9f772b9ddd5ed17bf3f7cb1b45",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ReluCube.two_bias_layers_and_ratio pins the unique strict global maximizer t₀ of M, constructs a sequence ν of ternary layers whose activations are translated ReLUs s ↦ max 0 (s - b ω) with measurable biases b ω ∈ {0, 1} satisfying n^(3/4) * (ν n).lamMin → 1 / (2 * M t₀), and proves (U n {-1, 0, 1} / U n {-1, 1}) / n^(1/4) → π * (1 / (2 * M t₀)) / 2 (with 0.43394 < π * (1 / (2 * M t₀)) / 2 < 0.43395 proved in ReluCube.critical_point)."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "Let nu_n be ternary layers with n^(3/4) lambda_min(K_{nu_n}) -> C*. Then, under nu_n, the random variable (|w|_0 - n/2)/sqrt(n) converges in distribution to the law on (t*, infinity) with\n>\n> P(T > t) = M(t)/M(t*),   t >= t*.\n>\n> In particular |w|_0/n -> 1/2 in probability: asymptotically optimal layers have about half of their weights equal to zero, whatever activations from A they use.",
+      "lean_theorem": "ReluCube.optimal_sparsity",
+      "lean_statement_sha256": "21bbcd11bb33f475a50d107c588e97931cd99d0043b8a12fc21c3d889498ac50",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ReluCube.optimal_sparsity exhibits the unique strict global maximizer t₀ of M and a Borel probability measure Q on ℝ supported on (t₀, ∞) (Q (Set.Ioi t₀) = 1) with exact survival probabilities Q.real (Set.Ioi t) = M t / M t₀ for all t ≥ t₀ (uniquely characterizing Q), and proves that for every sequence ν of ternary layers (with arbitrary admissible activations in ReluCube.IsAct) satisfying n^(3/4) * (ν n).lamMin → 1 / (2 * M t₀), ((ν n).nnz - n / 2) / √n converges in distribution (TendstoInDistribution) to Q and (ν n).nnz / n → 1/2 in probability. Quantifying ν over all n : ℕ imposes no restriction relative to n ≥ 3 because Layer n {-1, 0, 1} is inhabited for n < 3 and all limits are atTop."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "T_3 = S_3 = 1/2 and T_4 = S_4 = 1/4, but\n>\n> T_5 = 9/58 > 1/8 = S_5.",
+      "lean_theorem": "ReluCube.small_dimensions",
+      "lean_statement_sha256": "3b044dd1a6617e0dfab541aebc52fa12a392ee244270090b2ab56ff89302116d",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ReluCube.small_dimensions proves all six exact values U 3 {-1, 0, 1} = 1/2, U 3 {-1, 1} = 1/2, U 4 {-1, 0, 1} = 1/4, U 4 {-1, 1} = 1/4, U 5 {-1, 0, 1} = 9/58, and U 5 {-1, 1} = 1/8, the strict separation U 5 {-1, 1} < U 5 {-1, 0, 1}, and existence of attaining layers for both alphabets in dimensions 3, 4, and 5."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "T_5 is attained by the ReLU layer in which (|w|_0, b) equals (4,2), (4,0), (5,1) with probabilities 20/29, 5/29, 4/29, and conditional on (|w|_0, b), w is uniform among the ternary vectors with |w|_0 nonzero coordinates.",
+      "lean_theorem": "ReluCube.five_attained",
+      "lean_statement_sha256": "eefb6e7cc127eedb7426562663429ff863f584447d33ff0226571d8582c1b63d",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ReluCube.five_attained exhibits a ternary layer ν : Layer 5 {-1, 0, 1} and measurable bias b with ν.g ω s = max 0 (s - b ω), exact joint probabilities 20/29, 5/29, and 4/29 on the three disjoint events (|w|_0, b) ∈ {(4,2), (4,0), (5,1)} (summing to 1), equal joint point masses P(w = u, b = a) = P(w = v, b = a) for all ternary u, v ∈ {-1, 0, 1}^5 of equal support size (which uniquely characterizes conditional uniformity on each positive-mass class), and ν.lamMin = U 5 {-1, 0, 1} = 9/58."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "A *sign layer* is a ternary layer with w in {-1,1}^n almost surely.\n\n> T_n = sup { lambda_min(K_nu) : nu a ternary layer },\n> S_n = sup { lambda_min(K_nu) : nu a sign layer }.",
+      "lean_theorem": "ReluCube.optima_spec",
+      "lean_statement_sha256": "6c24dfd4bbffcefe308c0f41b09b95572264215355cbf8a2b2febedece108fea",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReluCube.Sanity.optima_spec_nonvacuous",
+      "justification": "ReluCube.optima_spec proves for every n ≥ 3 that U n {-1, 0, 1} is the genuine real least upper bound (IsLUB) of ν.lamMin over ternary layers, that U n {-1, 1} is the genuine least upper bound over pointwise sign layers, and that U n {-1, 1} is also the least upper bound over ternary layers whose weights lie in {-1, 1}^n almost surely. Non-vacuity of the outer binder 3 ≤ n is witnessed by ReluCube.Sanity.optima_spec_nonvacuous."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "(For a finite layer with neurons 1,...,W, the empirical law gives lambda_min(sum_i phi_i phi_i^T) <= W T_n, and <= W S_n if all weights are signs.)",
+      "lean_theorem": "ReluCube.finite_layer_bound",
+      "lean_statement_sha256": "e454da06e0f956868be012423dde348a93a81c38a42846d9502b1ee7b60b0729",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReluCube.Sanity.finite_layer_bound_nonvacuous",
+      "justification": "ReluCube.finite_layer_bound proves for all n ≥ 3, arbitrary W : ℕ (including W = 0), either alphabet A ∈ {{-1, 0, 1}, {-1, 1}}, and arbitrary W-tuples of weights in A and activations in ReluCube.IsAct, that leastRayleigh of the unnormalized sum of feature outer products is at most (W : ℝ) * U n A. Non-vacuity of all outer binders is witnessed by ReluCube.Sanity.finite_layer_bound_nonvacuous."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "Every ReLU unit g(s) = max(0, s-b), b real, belongs to A, and so does every sum of an affine function and an element of A.",
+      "lean_theorem": "ReluCube.activation_rules",
+      "lean_statement_sha256": "cc40f72ae991a29b2c9972675e1c9157c6758d6c7540b5d18a47abc9f5d1c668",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ReluCube.activation_rules proves both that s ↦ max 0 (s - b) satisfies ReluCube.IsAct for every b : ℝ and that s ↦ a + c * s + g s satisfies ReluCube.IsAct for every g satisfying ReluCube.IsAct and every a, c : ℝ."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ReluCube.Layer.gram",
+      "kind": "junk_value_api",
+      "justification": "MeasureTheory.integral is always evaluated on an integrable integrand because ν.sq_int x and ν.sq_int y give MemLp (ν.feat x) 2 ν.P and MemLp (ν.feat y) 2 ν.P, so ν.feat x * ν.feat y is integrable (used in ReluCube.Layer.gram_form)."
+    },
+    {
+      "declaration": "ReluCube.Layer.nnz",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to a subset of the finite type Fin n, so it never triggers its infinite-set default value 0."
+    },
+    {
+      "declaration": "ReluCube.M",
+      "kind": "division_operator",
+      "justification": "HDiv at ℝ occurs only in the literal nonzero denominator -(1 / 2)."
+    },
+    {
+      "declaration": "ReluCube.M",
+      "kind": "junk_value_api",
+      "justification": "MeasureTheory.integral over Set.Ioi 0 is proved integrable for every t : ℝ in ReluCube.moment_int, so it never falls back to the non-integrable default 0."
+    },
+    {
+      "declaration": "ReluCube.U",
+      "kind": "junk_value_api",
+      "justification": "iSup on ℝ is certified as a genuine least upper bound (nonempty and bounded above) for every n ≥ 3 and both alphabets {-1, 0, 1} and {-1, 1} by ReluCube.optima_spec."
+    },
+    {
+      "declaration": "ReluCube.critical_point",
+      "kind": "division_operator",
+      "justification": "HDiv at ℝ divides only by 2 * M t₀ (strictly positive since 1.809917 < M t₀) and literal 2."
+    },
+    {
+      "declaration": "ReluCube.critical_point",
+      "kind": "junk_value_api",
+      "justification": "The first conjunct asserts Differentiable ℝ M, so deriv M t is the genuine derivative at every t : ℝ and never takes the non-differentiable junk value 0."
+    },
+    {
+      "declaration": "ReluCube.five_attained",
+      "kind": "division_operator",
+      "justification": "HDiv at ℝ uses only the literal nonzero denominators 29 and 58."
+    },
+    {
+      "declaration": "ReluCube.five_attained",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard is applied to subsets of the finite type Fin 5, so its infinite-set default 0 cannot occur."
+    },
+    {
+      "declaration": "ReluCube.five_attained",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: s - b ω is subtraction in ℝ, not truncating subtraction in ℕ."
+    },
+    {
+      "declaration": "ReluCube.leastRayleigh",
+      "kind": "junk_value_api",
+      "justification": "iInf on ℝ is taken over the Euclidean unit sphere in ℝ^(Fin n → Bool), which is nonempty and compact for every n : ℕ (2^n ≥ 1), so the quadratic form is bounded below and iInf never falls back to 0."
+    },
+    {
+      "declaration": "ReluCube.optimal_sparsity",
+      "kind": "division_operator",
+      "justification": "HDiv at ℝ divides by M t₀ (strictly positive since ReluCube.M_pos t₀ holds and Q.real (Set.Ioi t₀) = 1 = M t₀ / M t₀), literal 2 and 4, and √(n : ℝ) or (n : ℝ) strictly inside Filter.atTop limits where n ≥ 1 eventually."
+    },
+    {
+      "declaration": "ReluCube.optimal_sparsity",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied only to (n : ℝ) ≥ 0, which is strictly positive under Filter.atTop."
+    },
+    {
+      "declaration": "ReluCube.optimal_sparsity",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: both subtractions ((ν n).nnz ω - (n : ℝ) / 2 and (ν n).nnz ω / (n : ℝ) - 1 / 2) are in ℝ, not ℕ."
+    },
+    {
+      "declaration": "ReluCube.small_dimensions",
+      "kind": "division_operator",
+      "justification": "HDiv at ℝ uses only the literal nonzero denominators 2, 4, 58, and 8."
+    },
+    {
+      "declaration": "ReluCube.ternary_weights_sharp",
+      "kind": "division_operator",
+      "justification": "HDiv at ℝ divides by 2 * M t₀ (nonzero since 0.2762 < 1 / (2 * M t₀)), M t₀, Real.pi, literal 2 and 4, and Real.sqrt (n : ℝ) solely inside Filter.atTop limits."
+    },
+    {
+      "declaration": "ReluCube.ternary_weights_sharp",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied only to (n : ℝ) ≥ 0 inside a Filter.atTop limit."
+    },
+    {
+      "declaration": "ReluCube.ternary_weights_sharp",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: (ν n).nnz ω - (n : ℝ) / 2 is subtraction in ℝ, not ℕ."
+    },
+    {
+      "declaration": "ReluCube.two_bias_layers_and_ratio",
+      "kind": "division_operator",
+      "justification": "HDiv at ℝ divides by 2 * M t₀ (strictly positive by ReluCube.M_pos), literal 2 and 4, and U n {-1, 1} and (n : ℝ)^(1/4) inside a Filter.atTop limit where both are eventually strictly positive (since n * U n {-1, 1} → 2 / π > 0)."
+    },
+    {
+      "declaration": "ReluCube.two_bias_layers_and_ratio",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: s - b ω is subtraction in ℝ, not ℕ."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ReluCube.sgn",
+      "discipline": "stat-ml",
+      "canonical_reference": "O'Donnell, Analysis of Boolean Functions (Cambridge University Press, 2014), Chapter 1, Section 1.1; Definitions of this work",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps b : Bool to 1 : ℝ when b is true and to -1 : ℝ when b is false, defining a bijection between Bool and {-1, 1} in ℝ."
+    },
+    {
+      "decl": "ReluCube.IsAct",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Definitions, Activations); using standard local absolute continuity and total variation (Folland, Real Analysis: Modern Techniques and Their Applications, 2nd ed., Wiley, 1999, Section 3.5)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on g : ℝ → ℝ requiring AbsolutelyContinuousOnInterval g a b for all a, b : ℝ together with the existence of h : ℝ → ℝ having eVariationOn h Set.univ ≤ 1 and HasDerivAt g (h t) t for Lebesgue-almost every t : ℝ."
+    },
+    {
+      "decl": "ReluCube.Layer",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Definitions, Neurons and layers), specializing random-feature layers (Rahimi and Recht, Random Features for Large-Scale Kernel Machines, Advances in Neural Information Processing Systems 20, 2007, Section 2)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Structure parameterized by n : ℕ and L : Set ℝ bundling a sample space Ω : Type with a MeasurableSpace Ω, a probability measure P (IsProbabilityMeasure P), measurable weights w : Ω → Fin n → ℝ with w ω i ∈ L for all ω and i, activations g : Ω → ℝ → ℝ that are measurable in ω at each fixed s : ℝ and satisfy ReluCube.IsAct (g ω) for all ω, and MemLp (fun ω => g ω (∑ i, w ω i * ReluCube.sgn (x i))) 2 P for all x : Fin n → Bool. It assumes no independence between w and g and places no constraint on n or L (the cutoff 3 ≤ n and alphabets {-1, 0, 1} and {-1, 1} are imposed in theorems such as ReluCube.optima_spec and ReluCube.finite_layer_bound)."
+    },
+    {
+      "decl": "ReluCube.Layer.feat",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rahimi and Recht, Random Features for Large-Scale Kernel Machines (Advances in Neural Information Processing Systems 20, 2007), Section 2; Definitions (Neurons and layers) of this work",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Given ν : ReluCube.Layer n L, vertex x : Fin n → Bool, and sample ω : ν.Ω, evaluates ν.g ω (∑ i : Fin n, ν.w ω i * ReluCube.sgn (x i)). It imposes no constraint on n or L beyond those carried by ν."
+    },
+    {
+      "decl": "ReluCube.Layer.gram",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis (2nd ed., Cambridge University Press, 2013), Section 7.2, and Rahimi and Recht, Random Features for Large-Scale Kernel Machines (Advances in Neural Information Processing Systems 20, 2007), Section 2; Definitions (Neurons and layers) of this work",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps ν : ReluCube.Layer n L to the Matrix (Fin n → Bool) (Fin n → Bool) ℝ with (x, y) entry equal to the Bochner integral ∫ ω, ν.feat x ω * ν.feat y ω ∂ν.P, without centering or division by 2^n. Because ν.sq_int provides MemLp (ν.feat x) 2 ν.P for every x, each product is integrable and the integral does not default to 0. No extra constraint is placed on n or L."
+    },
+    {
+      "decl": "ReluCube.leastRayleigh",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis (2nd ed., Cambridge University Press, 2013), Section 4.2; Definitions (Neurons and layers) of this work",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Takes the real infimum (iInf) of v ⬝ᵥ (K *ᵥ v) over all v : (Fin n → Bool) → ℝ satisfying v ⬝ᵥ v = 1 for any K : Matrix (Fin n → Bool) (Fin n → Bool) ℝ. The definition imposes no symmetry assumption on K and no bound on n : ℕ; because Fin n → Bool is finite and nonempty for every n, the Euclidean unit sphere is nonempty and compact so the infimum is bounded below and does not fall back to the iInf default 0."
+    },
+    {
+      "decl": "ReluCube.Layer.lamMin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis (2nd ed., Cambridge University Press, 2013), Section 4.2; Definitions (Neurons and layers) of this work",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ν.lamMin as ReluCube.leastRayleigh ν.gram for any ν : ReluCube.Layer n L, with no additional hypothesis on n or L."
+    },
+    {
+      "decl": "ReluCube.U",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Definitions, Neurons and layers)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines U n L as the real supremum ⨆ ν : ReluCube.Layer n L, ν.lamMin. The definition assumes nothing about n : ℕ or L : Set ℝ, so iSup returns Lean's default 0 whenever Layer n L is empty or the range of ν.lamMin is unbounded above; for 3 ≤ n and L ∈ {{-1, 0, 1}, {-1, 1}}, ReluCube.optima_spec proves that U n L is a genuine least upper bound."
+    },
+    {
+      "decl": "ReluCube.Layer.nnz",
+      "discipline": "stat-ml",
+      "canonical_reference": "Donoho, Compressed Sensing (IEEE Transactions on Information Theory, Vol. 52, No. 4, 2006), Section I; Definitions (Neurons and layers) of this work",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Counts {i : Fin n | ν.w ω i ≠ 0} via Set.ncard and casts the natural number to ℝ for any ν : ReluCube.Layer n L and ω : ν.Ω. Because Fin n is finite for every n : ℕ, Set.ncard always equals the exact cardinality and cannot trigger its infinite-set default 0. The definition places no extra hypothesis on n or L."
+    },
+    {
+      "decl": "ReluCube.M",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Definitions, The constant)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines M t as the Bochner integral ∫ s in Set.Ioi (0 : ℝ), s ^ (-(1 / 2) : ℝ) * Real.exp (-2 * (t + s) ^ 2) using real division in the literal exponent -(1 / 2) and Real.rpow. The definition assumes nothing about t : ℝ; integrability for every t (ruling out the non-integrable Bochner default 0) is proved in ReluCube.moment_int and positivity in ReluCube.M_pos."
+    }
+  ]
+}
