@@ -1,0 +1,206 @@
+{
+  "checks": [
+    {
+      "detail": "506 triples checked",
+      "name": "knot_formula_k_le_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n3_opt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n4_opt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n5_table_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n5_table_dual_scores",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n5_ternary_primal_dual",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n5_sign_primal_dual",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t_star_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "M_star_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "C_star_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ratio_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "max_err=6.89e-08",
+      "name": "ode_check",
+      "ok": true
+    },
+    {
+      "detail": "max_err=3.11e-15",
+      "name": "abel_identity_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mixture_beats_sign_80",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mixture_beats_sign_400",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mixture_beats_sign_1600",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "C_star_7": {
+      "auxiliary": false,
+      "key": "C_star_7",
+      "note": "Quadrature approximation of C* = 1/(2 M(t*))",
+      "ratio": null,
+      "raw": "0.2762557",
+      "tex": "0.2762557",
+      "word": null
+    },
+    "M_star_7": {
+      "auxiliary": false,
+      "key": "M_star_7",
+      "note": "Quadrature approximation of M(t*)",
+      "ratio": null,
+      "raw": "1.8099175",
+      "tex": "1.8099175",
+      "word": null
+    },
+    "knot_triples": {
+      "auxiliary": false,
+      "key": "knot_triples",
+      "note": "Exact rational knot triples checked for 2 <= k <= 12",
+      "ratio": null,
+      "raw": "506",
+      "tex": "506",
+      "word": "five hundred six"
+    },
+    "mix_ratio_1600": {
+      "auxiliary": false,
+      "key": "mix_ratio_1600",
+      "note": "Floating-point ratio of matching-parity d>=2 lower-bound expression to Section 4 sign-layer d>=2 minimum at n=1600",
+      "ratio": null,
+      "raw": "2.72",
+      "tex": "2.72",
+      "word": null
+    },
+    "mix_ratio_400": {
+      "auxiliary": false,
+      "key": "mix_ratio_400",
+      "note": "Floating-point ratio of matching-parity d>=2 lower-bound expression to Section 4 sign-layer d>=2 minimum at n=400",
+      "ratio": null,
+      "raw": "1.93",
+      "tex": "1.93",
+      "word": null
+    },
+    "mix_ratio_80": {
+      "auxiliary": false,
+      "key": "mix_ratio_80",
+      "note": "Floating-point ratio of matching-parity d>=2 lower-bound expression to Section 4 sign-layer d>=2 minimum at n=80",
+      "ratio": null,
+      "raw": "1.30",
+      "tex": "1.30",
+      "word": null
+    },
+    "mix_scaled_1600": {
+      "auxiliary": false,
+      "key": "mix_scaled_1600",
+      "note": "Floating-point approximation of n^(3/4) times matching-parity d>=2 lower-bound expression at n=1600, eps=0.03",
+      "ratio": null,
+      "raw": "0.2741",
+      "tex": "0.2741",
+      "word": null
+    },
+    "mix_scaled_400": {
+      "auxiliary": false,
+      "key": "mix_scaled_400",
+      "note": "Floating-point approximation of n^(3/4) times matching-parity d>=2 lower-bound expression at n=400, eps=0.05",
+      "ratio": null,
+      "raw": "0.2737",
+      "tex": "0.2737",
+      "word": null
+    },
+    "mix_scaled_80": {
+      "auxiliary": false,
+      "key": "mix_scaled_80",
+      "note": "Floating-point approximation of n^(3/4) times matching-parity d>=2 lower-bound expression at n=80, eps=0.1",
+      "ratio": null,
+      "raw": "0.2743",
+      "tex": "0.2743",
+      "word": null
+    },
+    "n5_gain_pct": {
+      "auxiliary": false,
+      "key": "n5_gain_pct",
+      "note": "Percentage gain of T_5 = 9/58 over S_5 = 1/8",
+      "ratio": null,
+      "raw": "24.1",
+      "tex": "24.1",
+      "word": null
+    },
+    "ratio_6": {
+      "auxiliary": false,
+      "key": "ratio_6",
+      "note": "Quadrature approximation of pi C* / 2",
+      "ratio": null,
+      "raw": "0.433941",
+      "tex": "0.433941",
+      "word": null
+    },
+    "t_star_7": {
+      "auxiliary": false,
+      "key": "t_star_7",
+      "note": "Quadrature approximation of unique critical point t*",
+      "ratio": null,
+      "raw": "-0.3824754",
+      "tex": "-0.3824754",
+      "word": null
+    },
+    "two_over_pi_4": {
+      "auxiliary": false,
+      "key": "two_over_pi_4",
+      "note": "Numerical value of 2/pi",
+      "ratio": null,
+      "raw": "0.6366",
+      "tex": "0.6366",
+      "word": null
+    }
+  }
+}
